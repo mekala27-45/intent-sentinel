@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intent-sentinel"
+version = "0.1.0"
+description = "End-to-end ML system that predicts online purchase intent and stands guard over model drift in production."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "IntentSentinel" }]
+keywords = ["mlops", "drift-detection", "lightgbm", "fastapi", "mlflow"]
+
+# Runtime deps are pinned in requirements.txt (the reproducible source of truth
+# used by Docker and CI). This table mirrors the top-level ones for `pip install -e .`.
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "lightgbm",
+  "scipy",
+  "mlflow",
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic",
+  "pydantic-settings",
+  "pyyaml",
+  "structlog",
+  "prometheus-client",
+  "requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/USER/intent-sentinel"
+
+[project.scripts]
+intent-sentinel-train = "intent_sentinel.models.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+intent_sentinel = ["py.typed"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["N803", "N806"]  # allow ML-conventional capitalized var names (X, y)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["intent_sentinel"]
+mypy_path = "src"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+# Third-party libs without type stubs (or whose stubs are too noisy under strict):
+[[tool.mypy.overrides]]
+module = ["lightgbm.*", "mlflow.*", "sklearn.*", "scipy.*", "pandas.*", "joblib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "integration: end-to-end tests that train a model or start the API",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["intent_sentinel"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
