@@ -32,7 +32,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/USER/intent-sentinel"
+Homepage = "https://github.com/mekala27-45/intent-sentinel"
 
 [project.scripts]
 intent-sentinel-train = "intent_sentinel.models.train:main"
