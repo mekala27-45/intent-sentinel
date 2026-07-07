@@ -10,6 +10,8 @@
 [![Typed: mypy strict](https://img.shields.io/badge/typed-mypy%20strict-2a6db2.svg)](http://mypy-lang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+### ▶️ [**Live demo — Hugging Face Spaces**](https://huggingface.co/spaces/mekalaajayk/intent-sentinel)
+
 </div>
 
 > **The wow:** a real end-to-end ML system where the interesting result isn't the accuracy — it's that the model **measurably degrades from 0.96 to 0.84 ROC-AUC** when the holiday season arrives, and the built-in drift monitor **explains why** (a 14× jump in the `SpecialDay` distribution). Training, tracking, serving, and monitoring, all reproducible with one command.
