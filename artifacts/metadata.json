@@ -1,0 +1,69 @@
+{
+  "version": "20260704T214320Z",
+  "mlflow_run_id": "b802f5a92fc3463fb58e60ac0434907d",
+  "created_at": "2026-07-04T21:43:23.226351+00:00",
+  "data_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "decision_threshold": 0.68,
+  "features": {
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay"
+    ],
+    "categorical": [
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType",
+      "VisitorType",
+      "Weekend"
+    ]
+  },
+  "metrics": {
+    "validation": {
+      "roc_auc": 0.9600662124791858,
+      "pr_auc": 0.7886439043198977,
+      "brier": 0.05657533260097255,
+      "precision": 0.7159763313609467,
+      "recall": 0.7423312883435583,
+      "f1": 0.7289156626506024,
+      "threshold": 0.68,
+      "positive_rate": 0.11968838526912182
+    },
+    "production": {
+      "roc_auc": 0.8435226122582064,
+      "pr_auc": 0.6681146169752399,
+      "brier": 0.11151195339744281,
+      "precision": 0.7070844686648501,
+      "recall": 0.47571035747021084,
+      "f1": 0.5687671232876712,
+      "threshold": 0.68,
+      "positive_rate": 0.13917330299582858
+    }
+  },
+  "feature_importance": {
+    "Administrative_Duration": 375.0,
+    "ExitRates": 364.0,
+    "ProductRelated_Duration": 360.0,
+    "ProductRelated": 266.0,
+    "BounceRates": 198.0,
+    "PageValues": 193.0,
+    "Administrative": 147.0,
+    "Informational_Duration": 116.0,
+    "Informational": 64.0,
+    "TrafficType": 61.0,
+    "SpecialDay": 30.0,
+    "Weekend": 21.0,
+    "Region": 19.0,
+    "VisitorType": 14.0,
+    "OperatingSystems": 5.0,
+    "Browser": 3.0
+  }
+}

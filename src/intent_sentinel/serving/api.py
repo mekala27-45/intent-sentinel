@@ -12,6 +12,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import RedirectResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
 from intent_sentinel.config import get_config, get_settings
@@ -61,6 +62,10 @@ def create_app() -> FastAPI:
             PREDICT_REQUESTS.labels(outcome="unavailable").inc()
             raise HTTPException(status_code=503, detail="Model not loaded. Train the model first.")
         return predictor
+
+    @app.get("/", include_in_schema=False)
+    def root() -> RedirectResponse:
+        return RedirectResponse("/docs")
 
     @app.get("/health", response_model=HealthResponse, tags=["ops"])
     def health() -> HealthResponse:
